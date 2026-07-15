@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jhon Chris De Leon — Professional Portfolio</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --navy:   #1B2A4A;
+  --navy2:  #243560;
+  --teal:   #2C7873;
+  --teal2:  #3a9e98;
+  --lteal:  #D6EDEA;
+  --lteal2: #EEF7F6;
+  --white:  #FFFFFF;
+  --cream:  #F8F7F4;
+  --border: #E2E8F0;
+  --gray:   #6B7280;
+  --dgray:  #374151;
+  --text:   #1F2937;
+  --green:  #16A34A;
+  --orange: #D97706;
+  --red:    #DC2626;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--text);line-height:1.65;font-size:15px;}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--teal);border-radius:4px}
+
+/* NAV */
+.site-nav{position:sticky;top:0;z-index:100;background:rgba(27,42,74,0.97);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:56px;}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:16px;color:#7ECEC9;letter-spacing:0.02em;white-space:nowrap;}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.nav-link{font-size:12px;font-weight:500;letter-spacing:0.04em;color:#A9BFD4;text-decoration:none;padding:6px 14px;border-radius:6px;transition:background 0.15s,color 0.15s;}
+.nav-link:hover,.nav-link.active{background:rgba(44,120,115,0.25);color:#7ECEC9}
+
+/* HERO */
+.hero{background:var(--navy);padding:80px 32px 64px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(44,120,115,0.18) 0%,transparent 70%);pointer-events:none;}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.2em;color:var(--lteal);text-transform:uppercase;margin-bottom:20px;}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.4rem,6vw,4rem);color:var(--white);line-height:1.1;margin-bottom:8px;}
+.hero h1 em{color:#7ECEC9;font-style:italic;}
+.hero-role{font-size:15px;color:#A9BFD4;margin-bottom:36px;font-weight:400;letter-spacing:0.02em;}
+.stat-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:0;max-width:860px;margin:0 auto 40px;border:1px solid rgba(255,255,255,0.1);border-radius:12px;overflow:hidden;}
+.stat{flex:1;min-width:130px;padding:22px 16px;border-right:1px solid rgba(255,255,255,0.08);text-align:center;background:rgba(255,255,255,0.03);}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'DM Serif Display',serif;font-size:2.2rem;color:#7ECEC9;line-height:1;margin-bottom:4px;}
+.stat-label{font-size:10px;color:#7a9ab8;letter-spacing:0.06em;text-transform:uppercase;}
+.hero-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:36px;}
+.badge{font-size:11px;font-weight:600;letter-spacing:0.06em;padding:5px 14px;border-radius:20px;background:rgba(44,120,115,0.2);border:1px solid rgba(44,120,115,0.35);color:#7ECEC9;}
+.hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--teal);color:var(--white);font-size:13px;font-weight:600;letter-spacing:0.04em;padding:12px 28px;border-radius:8px;text-decoration:none;border:none;cursor:pointer;transition:background 0.15s,transform 0.1s;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary:hover{background:var(--teal2);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:#A9BFD4;font-size:13px;font-weight:600;letter-spacing:0.04em;padding:12px 28px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);cursor:pointer;text-decoration:none;transition:border-color 0.15s,color 0.15s;display:inline-flex;align-items:center;gap:8px;}
+.btn-ghost:hover{border-color:#7ECEC9;color:#7ECEC9}
+
+/* WRAPPERS */
+.section-wrap{max-width:1000px;margin:0 auto;padding:72px 28px;}
+.section-wrap.narrow{max-width:800px;}
+.sec-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.18em;color:var(--teal);text-transform:uppercase;margin-bottom:10px;}
+.sec-title{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--navy);line-height:1.2;margin-bottom:10px;}
+.sec-sub{font-size:14px;color:var(--gray);max-width:580px;margin-bottom:40px;}
+.divider{height:1px;background:var(--border);margin:0;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:640px){.about-grid{grid-template-columns:1fr}}
+.about-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px;}
+.about-card h3{font-family:'DM Serif Display',serif;font-size:1.1rem;color:var(--navy);margin-bottom:12px;}
+.about-card p{font-size:13px;color:var(--gray);line-height:1.7;}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.tag{font-size:11px;font-weight:500;padding:4px 11px;border-radius:20px;background:var(--lteal2);color:var(--teal);border:1px solid var(--lteal);}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:28px;}
+.timeline::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(to bottom,var(--teal),var(--lteal));}
+.tl-item{position:relative;margin-bottom:30px;}
+.tl-dot{position:absolute;left:-28px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--teal);border:3px solid var(--white);box-shadow:0 0 0 2px var(--teal);}
+.tl-dot.alt{background:var(--navy);}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--teal);letter-spacing:0.1em;margin-bottom:4px;}
+.tl-role{font-weight:700;font-size:14px;color:var(--navy);margin-bottom:2px;}
+.tl-company{font-size:12px;color:var(--gray);margin-bottom:8px;}
+.tl-points{list-style:none;padding:0;}
+.tl-points li{font-size:13px;color:var(--dgray);padding:2px 0 2px 14px;position:relative;line-height:1.55;}
+.tl-points li::before{content:'›';position:absolute;left:0;color:var(--teal);font-weight:700;}
+.tl-section-label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--white);background:var(--navy);padding:4px 12px;border-radius:4px;display:inline-block;margin-bottom:20px;}
+
+/* EMAIL TABS */
+.email-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px;}
+.etab{font-size:12px;font-weight:600;letter-spacing:0.04em;padding:8px 18px;border-radius:8px;border:1px solid var(--border);background:var(--white);color:var(--gray);cursor:pointer;transition:all 0.15s;}
+.etab:hover{border-color:var(--teal);color:var(--teal)}
+.etab.active{background:var(--teal);color:var(--white);border-color:var(--teal)}
+.email-grid{display:none;flex-direction:column;gap:20px;}
+.email-grid.active{display:flex;}
+.email-card{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.04);transition:box-shadow 0.2s,transform 0.2s;}
+.email-card:hover{box-shadow:0 6px 20px rgba(27,42,74,0.09);transform:translateY(-1px)}
+.email-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px 22px 14px;border-bottom:1px solid var(--border);}
+.email-type{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;padding:3px 10px;border-radius:4px;background:var(--lteal2);color:var(--teal);display:inline-block;margin-bottom:6px;}
+.email-subject{font-family:'DM Serif Display',serif;font-size:16px;color:var(--navy);line-height:1.25;margin-bottom:3px;}
+.email-to{font-size:12px;color:var(--gray);}
+.email-to strong{color:var(--dgray);}
+.skill-pills{display:flex;flex-wrap:wrap;gap:6px;flex-shrink:0;}
+.skill-pill{font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--lteal);color:var(--teal);}
+.email-body-text{padding:22px;font-size:13.5px;color:var(--dgray);line-height:1.8;white-space:pre-wrap;font-family:'Inter',sans-serif;}
+.email-body-text .greeting{font-weight:600;color:var(--navy);}
+.email-body-text .signoff{margin-top:14px;color:var(--navy);font-weight:500;}
+
+/* TRACKER TABS */
+.tracker-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px;}
+.ttab{font-size:12px;font-weight:600;padding:8px 18px;border-radius:8px;border:1px solid var(--border);background:var(--white);color:var(--gray);cursor:pointer;transition:all 0.15s;}
+.ttab:hover{border-color:var(--teal);color:var(--teal)}
+.ttab.active{background:var(--teal);color:var(--white);border-color:var(--teal)}
+.tracker-panel{display:none;}
+.tracker-panel.active{display:block;}
+.tracker-desc{font-size:13px;color:var(--gray);margin-bottom:18px;line-height:1.6;padding:14px 18px;background:var(--white);border:1px solid var(--border);border-radius:8px;border-left:3px solid var(--teal);}
+.table-scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--border);box-shadow:0 1px 6px rgba(0,0,0,0.04);}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px;}
+thead tr{background:var(--navy);}
+thead th{padding:11px 14px;text-align:left;font-size:10px;font-weight:600;letter-spacing:0.08em;color:#A9BFD4;text-transform:uppercase;white-space:nowrap;}
+tbody tr{border-bottom:1px solid var(--border);transition:background 0.1s;}
+tbody tr:nth-child(even){background:var(--lteal2);}
+tbody tr:hover{background:#e8f3f2;}
+tbody tr:last-child{border-bottom:none;}
+td{padding:10px 14px;color:var(--dgray);vertical-align:middle;}
+td.center{text-align:center;}
+.badge-stage{display:inline-block;font-size:10px;font-weight:600;padding:2px 9px;border-radius:20px;white-space:nowrap;}
+.stage-won{background:#dcfce7;color:#15803d}
+.stage-active{background:#dbeafe;color:#1d4ed8}
+.stage-nego{background:#fef9c3;color:#a16207}
+.stage-prop{background:#ede9fe;color:#6d28d9}
+.stage-disco{background:#ffedd5;color:#c2410c}
+.stage-lost{background:#fee2e2;color:#991b1b}
+.stage-cold{background:#f3f4f6;color:#6b7280}
+.score-5{color:#16A34A;font-weight:700}
+.score-4{color:#D97706;font-weight:700}
+.score-low{color:#DC2626;font-weight:700}
+.status-done{color:#16A34A;font-weight:600}
+.status-prog{color:#D97706;font-weight:600}
+.status-plan{color:#6B7280}
+.att-present{color:#16A34A;font-weight:600}
+.att-late{color:#D97706;font-weight:600}
+.att-leave{color:#6B7280}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;}
+.testi-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px;position:relative;transition:box-shadow 0.2s;}
+.testi-card:hover{box-shadow:0 6px 20px rgba(27,42,74,0.08);}
+.testi-card::before{content:'\201C';position:absolute;top:14px;right:20px;font-family:'DM Serif Display',serif;font-size:4rem;color:var(--lteal);line-height:1;}
+.testi-stars{display:flex;gap:2px;margin-bottom:12px;}
+.star{color:#FBBF24;font-size:14px;}
+.testi-quote{font-size:13px;color:var(--dgray);line-height:1.75;margin-bottom:16px;font-style:italic;}
+.testi-source{display:flex;align-items:center;gap:10px;padding-top:14px;border-top:1px solid var(--border);}
+.testi-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--navy));display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:700;font-size:13px;flex-shrink:0;}
+.testi-name{font-size:12px;font-weight:600;color:var(--navy);}
+.testi-role{font-size:11px;color:var(--gray);}
+.testi-company{display:inline-block;font-size:10px;font-weight:600;letter-spacing:0.08em;padding:2px 8px;border-radius:4px;background:var(--lteal2);color:var(--teal);margin-top:3px;}
+
+/* SKILLS */
+.skills-layout{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;}
+.skill-group{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.skill-group h4{font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--teal);margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--border);}
+.skill-item{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.skill-item:last-child{margin-bottom:0;}
+.skill-name{font-size:12px;color:var(--dgray);}
+.skill-bar{width:80px;height:5px;background:var(--border);border-radius:3px;overflow:hidden;flex-shrink:0;}
+.skill-fill{height:100%;border-radius:3px;background:linear-gradient(to right,var(--teal),var(--teal2));}
+
+/* DOWNLOADS */
+.dl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.dl-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px;display:flex;align-items:flex-start;gap:16px;transition:box-shadow 0.2s,transform 0.15s;}
+.dl-card:hover{box-shadow:0 6px 18px rgba(27,42,74,0.08);transform:translateY(-1px)}
+.dl-icon{width:44px;height:44px;border-radius:10px;background:var(--lteal2);border:1px solid var(--lteal);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+.dl-info{flex:1;}
+.dl-title{font-weight:600;font-size:13px;color:var(--navy);margin-bottom:3px;}
+.dl-desc{font-size:12px;color:var(--gray);line-height:1.5;margin-bottom:10px;}
+.dl-btn{font-size:11px;font-weight:600;letter-spacing:0.05em;color:var(--teal);text-decoration:none;display:inline-flex;align-items:center;gap:5px;}
+.dl-btn:hover{text-decoration:underline;}
+
+footer{background:var(--navy);padding:48px 32px;text-align:center;color:#A9BFD4;font-size:13px;}
+footer strong{color:var(--white);}
+footer .footer-links{display:flex;justify-content:center;gap:24px;margin-top:16px;flex-wrap:wrap;}
+footer .footer-links a{color:#7ECEC9;text-decoration:none;font-size:12px;}
+footer .footer-links a:hover{text-decoration:underline;}
+
+@media(max-width:720px){
+  .site-nav{padding:0 16px;}
+  .nav-links{display:none;}
+  .hero{padding:56px 20px 48px;}
+  .section-wrap{padding:52px 18px;}
+  .email-header{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <span class="nav-logo">Jhon Chris De Leon</span>
+  <div class="nav-links">
+    <a class="nav-link" href="#about">About</a>
+    <a class="nav-link" href="#experience">Experience</a>
+    <a class="nav-link" href="#emails">Emails</a>
+    <a class="nav-link" href="#trackers">CRM Trackers</a>
+    <a class="nav-link" href="#testimonials">Testimonials</a>
+    <a class="nav-link" href="#skills">Skills</a>
+    <a class="nav-link" href="#downloads">Downloads</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <p class="hero-eyebrow">Professional Portfolio · Manila, Philippines</p>
+  <h1>Jhon Chris<br><em>De Leon</em></h1>
+  <p class="hero-role">Customer Support &amp; Virtual Assistance Professional</p>
+
+  <div class="stat-strip">
+    <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-num">4.8</div><div class="stat-label">Avg CSAT Score</div></div>
+    <div class="stat"><div class="stat-num">40%</div><div class="stat-label">CRM Speed Gain</div></div>
+    <div class="stat"><div class="stat-num">35%</div><div class="stat-label">AI Drafting Savings</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Compliance Record</div></div>
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Companies Served</div></div>
+  </div>
+
+  <div class="hero-badges">
+    <span class="badge">Customer Support</span>
+    <span class="badge">CRM Coordination</span>
+    <span class="badge">AI Workflow Automation</span>
+    <span class="badge">Executive VA</span>
+    <span class="badge">Operations &amp; Scheduling</span>
+    <span class="badge">Customer Retention</span>
+    <span class="badge">Zoho · HubSpot · Zendesk · Zapier</span>
+    <span class="badge">Remote · US Eastern Overlap</span>
+  </div>
+
+  <div class="hero-cta">
+    <a class="btn-primary" href="#emails">View Email Samples</a>
+    <a class="btn-ghost" href="#trackers">See CRM Trackers</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<div class="section-wrap" id="about">
+  <p class="sec-label">About</p>
+  <h2 class="sec-title">Who I Am</h2>
+  <p class="sec-sub">A resourceful customer support and virtual assistance professional who brings structure, empathy, and operational precision to every engagement.</p>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <h3>Professional Summary</h3>
+      <p>Over 3 years of experience managing client relations, coordinating operations, and optimizing CRM systems. Proven ability to handle high-volume inboxes, manage complex multi-timezone scheduling, integrate AI-powered tools into business workflows, and improve data retrieval speed by 40%.</p>
+      <p style="margin-top:10px">I bring accuracy, professionalism, and calm under pressure — whether resolving a financial dispute, automating a client workflow with AI, or retaining a customer on the verge of cancelling.</p>
+    </div>
+    <div class="about-card">
+      <h3>Education</h3>
+      <p><strong style="color:var(--navy)">Polytechnic University of the Philippines</strong><br>
+      Bachelor of Arts, English Language Studies<br>
+      <span style="font-size:12px;color:var(--gray)">09/2025 – 06/2026 · Manila</span></p>
+      <p style="margin-top:12px"><strong style="color:var(--navy)">Sta. Elena (Cam. Norte) College Inc.</strong><br>
+      Senior High School — ABM Track<br>
+      <span style="font-size:12px;color:var(--gray)">08/2023 – 04/2025 · Camarines Norte</span></p>
+      <p style="margin-top:12px"><strong style="color:var(--navy)">Rizal National High School</strong><br>
+      Junior High School — STE Track<br>
+      <span style="font-size:12px;color:var(--gray)">06/2019 – 05/2023 · Camarines Norte</span></p>
+    </div>
+    <div class="about-card">
+      <h3>What I Bring</h3>
+      <div class="tag-cloud">
+        <span class="tag">High CSAT scores</span>
+        <span class="tag">AI workflow integration</span>
+        <span class="tag">Zero compliance flags</span>
+        <span class="tag">CRM restructuring</span>
+        <span class="tag">Inbox zero discipline</span>
+        <span class="tag">Escalation handling</span>
+        <span class="tag">Multi-timezone scheduling</span>
+        <span class="tag">Documentation writing</span>
+        <span class="tag">Process improvement</span>
+        <span class="tag">30% faster onboarding</span>
+        <span class="tag">Remote-ready</span>
+      </div>
+    </div>
+    <div class="about-card">
+      <h3>Tools &amp; Platforms</h3>
+      <div class="tag-cloud">
+        <span class="tag">Zoho CRM</span>
+        <span class="tag">HubSpot</span>
+        <span class="tag">Zendesk</span>
+        <span class="tag">Zapier</span>
+        <span class="tag">Make (Integromat)</span>
+        <span class="tag">Slack</span>
+        <span class="tag">Notion</span>
+        <span class="tag">Google Workspace</span>
+        <span class="tag">Ticketing Systems</span>
+        <span class="tag">Knowledge Base Mgmt</span>
+        <span class="tag">GPT-based Assistants</span>
+        <span class="tag">MS Excel / Sheets</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<div class="section-wrap narrow" id="experience">
+  <p class="sec-label">Work History</p>
+  <h2 class="sec-title">Experience</h2>
+  <p class="sec-sub">A progressive track record spanning CRM coordination, AI workflow automation, executive communications, operations, and frontline customer support.</p>
+
+  <div class="timeline">
+
+    <div class="tl-section-label">Primary Experience</div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">04/2021 – 04/2023</div>
+      <div class="tl-role">CRM Data Coordinator</div>
+      <div class="tl-company">NovaBridge Consulting · Freelance / Independent Contractor · Manila</div>
+      <ul class="tl-points">
+        <li>Audited and restructured internal CRM databases — improved data retrieval speed by 40%</li>
+        <li>Maintained accurate records for multiple client pipelines using Zoho and HubSpot</li>
+        <li>Reduced duplicate entries and streamlined contact management via CRM best practices</li>
+        <li>Generated weekly CRM performance reports for stakeholder review</li>
+        <li>Trained junior members on CRM protocols — reduced onboarding time by 30%</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">04/2023 – 04/2024</div>
+      <div class="tl-role">AI-Powered Workflow Developer</div>
+      <div class="tl-company">Synthetiq Labs · Freelance / Independent Contractor · Manila (Remote)</div>
+      <ul class="tl-points">
+        <li>Designed and deployed AI-assisted automations using Zapier, Make, and GPT-based assistants</li>
+        <li>Integrated AI writing tools into client email and documentation pipelines — reduced drafting time by 35%</li>
+        <li>Built AI-assisted knowledge base systems enabling faster content retrieval for support teams</li>
+        <li>Identified workflow bottlenecks and delivered AI-driven solutions consistently ahead of schedule</li>
+        <li>Documented all AI configurations and produced client-facing training materials for long-term adoption</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">04/2024 – 10/2024</div>
+      <div class="tl-role">Executive Communications Virtual Assistant</div>
+      <div class="tl-company">Crestview Advisory Group · Freelance / Independent Contractor · Manila (Remote)</div>
+      <ul class="tl-points">
+        <li>Primary point of contact for C-suite executives and external stakeholders</li>
+        <li>Managed high-volume inboxes — same-day response rate, zero missed communications over 6 months</li>
+        <li>Prepared executive briefs, meeting agendas, and follow-up summaries</li>
+        <li>Coordinated stakeholder communications across departments via Slack and Notion</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">10/2024 – 08/2025</div>
+      <div class="tl-role">Operations &amp; Scheduling Coordinator</div>
+      <div class="tl-company">Meridian Global Partners · Freelance / Independent Contractor · Manila (Remote)</div>
+      <ul class="tl-points">
+        <li>Orchestrated complex multi-timezone scheduling — zero scheduling conflicts across all engagements</li>
+        <li>Managed end-to-end project workflows using Zoho and Slack across multiple client accounts</li>
+        <li>Proactively flagged at-risk timelines — reduced project delays across the board</li>
+        <li>Compiled weekly status updates and prepared performance dashboards for leadership</li>
+      </ul>
+    </div>
+
+    <div class="tl-section-label" style="margin-top:8px">Additional Experience</div>
+
+    <div class="tl-item">
+      <div class="tl-dot alt"></div>
+      <div class="tl-date">08/2025 – 03/2026</div>
+      <div class="tl-role">Customer Service Representative</div>
+      <div class="tl-company">Transaction Support Center · CapitalOne · Foundever · Quezon City</div>
+      <ul class="tl-points">
+        <li>Consistently exceeded KPIs for accuracy, resolution speed, and quality assurance</li>
+        <li>Handled intricate financial transactions with 100% adherence to security protocols</li>
+        <li>Sustained high CSAT scores through efficient, empathetic support</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot alt"></div>
+      <div class="tl-date">03/2026 – PRESENT</div>
+      <div class="tl-role">Customer Operations Specialist</div>
+      <div class="tl-company">Homelight Transactions · Pingled · FusionCX · Mandaluyong</div>
+      <ul class="tl-points">
+        <li>Facilitated support for home-equity-collateralized accounts — clear borrower communication</li>
+        <li>Executed high-value financial transactions with strict regulatory compliance</li>
+        <li>Maintained data integrity throughout the entire home equity loan lifecycle</li>
+      </ul>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot alt"></div>
+      <div class="tl-date">04/2026 – 05/2026</div>
+      <div class="tl-role">Customer Retention Agent</div>
+      <div class="tl-company">Customer Retentions · HomeAGlow · HomeAGlow HQ · Washington, USA (Remote)</div>
+      <ul class="tl-points">
+        <li>Maintained high-volume customer databases with accurate lead tracking</li>
+        <li>Resolved complex scheduling conflicts ensuring high platform retention</li>
+        <li>Leveraged CRM tools to guarantee seamless appointment-to-completion flow</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- EMAIL SAMPLES -->
+<div class="section-wrap" id="emails">
+  <p class="sec-label">Writing Samples</p>
+  <h2 class="sec-title">Professional Email Portfolio</h2>
+  <p class="sec-sub">Email samples written across all roles — CRM updates, AI workflow briefings, executive communications, customer support, and retention.</p>
+
+  <div class="email-nav" id="emailNav">
+    <button class="etab active" data-tab="ecrm">CRM & Ops</button>
+    <button class="etab" data-tab="eai">AI Workflow</button>
+    <button class="etab" data-tab="eexec">Executive VA</button>
+    <button class="etab" data-tab="esupport">Customer Support</button>
+    <button class="etab" data-tab="eretention">Retention</button>
+  </div>
+
+  <!-- CRM & OPS -->
+  <div class="email-grid active" id="ecrm">
+    <div class="email-card">
+      <div class="email-header">
+        <div>
+          <span class="email-type">CRM Update</span>
+          <div class="email-subject">CRM Database Restructure — Phase 2 Completion Report</div>
+          <div class="email-to">To: <strong>Client Team</strong> · NovaBridge Consulting</div>
+        </div>
+        <div class="skill-pills"><span class="skill-pill">Zoho CRM</span><span class="skill-pill">HubSpot</span><span class="skill-pill">Process Improvement</span></div>
+      </div>
+      <div class="email-body-text"><span class="greeting">Hi Team,</span>
+
+I am pleased to confirm that Phase 2 of the CRM database restructure has been completed ahead of schedule. Here is a full summary of what was done and the impact so far.
+
+  📁 Changes Implemented:
+    • Reorganized 1,400+ client records into a standardized folder taxonomy across Zoho and HubSpot.
+    • Applied consistent naming conventions to all lead categories and pipeline stages.
+    • Removed 87 duplicate entries and merged fragmented contact profiles.
+    • Updated all pipeline stage labels to reflect the current workflow.
+
+  📈 Measured Impact:
+    • Data retrieval speed improved by approximately 40% versus the prior benchmark.
+    • CRM dashboard now reflects accurate, real-time pipeline data.
+    • All team members have been migrated to the updated structure.
+
+A quick-reference guide is attached. I am available to walk anyone through the new system during our next sync.
+<span class="signoff">Best,
+Jhon Chris De Leon
+CRM Data Coordinator · NovaBridge Consulting</span></div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header">
+        <div>
+          <span class="email-type">Operations Update</span>
+          <div class="email-subject">Weekly Project Status — Week of June 23 | Multi-Client Coordination</div>
+          <div class="email-to">To: <strong>Leadership Team</strong> · Meridian Global Partners</div>
+        </div>
+        <div class="skill-pills"><span class="skill-pill">Reporting</span><span class="skill-pill">Scheduling</span><span class="skill-pill">Multi-timezone</span></div>
+      </div>
+      <div class="email-body-text"><span class="greeting">Hi Team,</span>
+
+Please find below the weekly project status update for the week of June 23–27, 2026.
+
+  ──────────────────────────────────────────────
+  CLIENT          STATUS         NEXT MILESTONE
+  ──────────────────────────────────────────────
+  Client Alpha    ✅ On Track    Deliverable due 06/28
+  Client Beta     ✅ On Track    Milestone review 07/02
+  Client Gamma    ⚠️ At Risk     Timeline flagged — see notes
+  Client Delta    ✅ On Track    Final sign-off 07/05
+  ──────────────────────────────────────────────
+
+  ⚠️ Flag — Client Gamma:
+    The Q3 kickoff has been delayed due to a stakeholder scheduling conflict across three time zones. I have already reached out to all parties and proposed three alternative windows. Awaiting confirmation.
+
+  📅 Scheduling Summary (this week):
+    • 14 cross-timezone meetings coordinated — zero conflicts.
+    • 3 executive calendar blocks updated following priority shifts.
+
+All dashboards have been updated in Zoho and Slack. Please let me know if any client needs escalated attention before the week closes.
+<span class="signoff">Best,
+Jhon Chris De Leon
+Operations &amp; Scheduling Coordinator · Meridian Global Partners</span></div>
+    </div>
+  </div>
+
+  <!-- AI WORKFLOW -->
+  <div class="email-grid" id="eai">
+    <div class="email-card">
+      <div class="email-header">
+        <div>
+          <span class="email-type">AI Workflow Delivery</span>
+          <div class="email-subject">Automation Workflow Deployed — Email Triage &amp; AI Drafting Pipeline</div>
+          <div class="email-to">To: <strong>Client</strong> · Synthetiq Labs</div>
+        </div>
+        <div class="skill-pills"><span class="skill-pill">Zapier</span><span class="skill-pill">Make</span><span class="skill-pill">GPT Tools</span><span class="skill-pill">AI Automation</span></div>
+      </div>
+      <div class="email-body-text"><span class="greeting">Hi [Client Name],</span>
+
+I am happy to confirm that your email triage and AI drafting automation pipeline is now fully live and tested. Here is a summary of what has been deployed.
+
+  🤖 What the Workflow Does:
+    1. Incoming emails are automatically classified by category (inquiry, complaint, billing, general) using an AI-based triage rule in Zapier.
+    2. High-priority messages are flagged and routed to your inbox with a summary pre-generated by the GPT assistant.
+    3. Standard replies are drafted automatically for your review — no more starting from a blank page.
+    4. All classified emails are logged to your HubSpot CRM with tags, timestamps, and draft status.
+
+  📊 Early Results (first 48 hours):
+    • 312 emails processed — 94% correctly classified without manual intervention.
+    • Estimated manual drafting time saved: ~2.5 hours per day.
+    • Zero critical emails missed or misrouted.
+
+  📁 Included in This Delivery:
+    • Full workflow documentation (Zapier + Make configuration guide).
+    • GPT prompt templates for each email category.
+    • Client training video walkthrough (linked in the shared folder).
+
+Please review and let me know if any category rules need adjusting. I will remain available for a 30-day post-deployment check-in.
+<span class="signoff">Best,
+Jhon Chris De Leon
+AI-Powered Workflow Developer · Synthetiq Labs</span></div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header">
+        <div>
+          <span class="email-type">Knowledge Base Handover</span>
+          <div class="email-subject">AI-Assisted Knowledge Base — Launch &amp; Handover Documentation</div>
+          <div class="email-to">To: <strong>Support Team Lead</strong> · Synthetiq Labs</div>
+        </div>
+        <div class="skill-pills"><span class="skill-pill">Knowledge Base</span><span class="skill-pill">AI Tools</span><span class="skill-pill">Documentation</span></div>
+      </div>
+      <div class="email-body-text"><span class="greeting">Hi [Team Lead Name],</span>
+
+Your AI-assisted knowledge base is live. This email serves as the official handover documentation — everything your team needs to start using and maintaining it independently.
+
+  📚 What Was Built:
+    • A structured knowledge base in Notion with AI-assisted tagging and categorization across 8 content areas.
+    • Auto-classification rules that route new articles to the correct category on upload.
+    • A GPT-powered search layer that returns plain-language answers alongside the source article.
+
+  🔍 How to Use It:
+    • Search: Type any customer question into the search bar — the AI layer returns the best-matching article and a suggested response.
+    • Add Content: Use the "New Article" template. The AI will suggest tags automatically — review and confirm before publishing.
+    • Flag for Review: Articles older than 90 days are automatically flagged in the "Review Queue" view.
+
+  📋 Maintenance Guide:
+    A full maintenance SOP is attached (PDF). It covers how to update prompt rules, retrain categories, and troubleshoot misclassifications.
+
+Please do not hesitate to reach out during the 30-day support window if anything needs adjustment.
+<span class="signoff">Best regards,
+Jhon Chris De Leon
+AI-Powered Workflow Developer · Synthetiq Labs</span></div>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE VA -->
+  <div class="email-grid" id="eexec">
+    <div class="email-card">
+      <div class="email-header">
+        <div>
+          <span class="email-type">Stakeholder Communication</span>
+          <div class="email-subject">Q3 Strategy Briefing — Confirmation &amp; Pre-Read Materials</div>
+          <div class="email-to">To: <strong>Board of Directors</strong> · Drafted on behalf of C-Suite · Crestview Advisory Group</div>
+        </div>
+        <div class="skill-pills"><span class="skill-pill">Executive Comms</span><span class="skill-pill">Multi-timezone</span></div>
+      </div>
+      <div class="email-body-text"><span class="greeting">Dear [Board Members],</span>
+
+On behalf of [Executive Name], I am writing to confirm the details of the upcoming Q3 Strategy Briefing and share the pre-read materials ahead of our session.
+
+  📅 Date:       Wednesday, July 9, 2026
+  🕙 Time:       10:00 AM EST | 3:00 PM GMT | 10:00 PM PHT
+  ⏱ Duration:   90 minutes
+
+Agenda Overview:
+  1. Q2 Performance Review (20 min)
+  2. Market Positioning — H2 Outlook (25 min)
+  3. Budget Reallocation Discussion (30 min)
+  4. Action Items &amp; Owner Assignment (15 min)
+
+Pre-read materials are attached. [Executive Name] kindly requests that all board members review the Q2 summary report prior to the session to allow for a focused, decision-oriented discussion.
+
+Please reply to confirm your attendance or flag any scheduling conflicts by June 30.
+<span class="signoff">Best regards,
+Jhon Chris De Leon
+Executive Communications VA · Crestview Advisory Group</span></div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header">
+        <div>
+          <span class="email-type">Executive Brief</span>
+          <div class="email-subject">Daily Executive Brief — Tuesday, June 24, 2026</div>
+          <div class="email-to">To: <strong>[Executive Name]</strong> · Crestview Advisory Group</div>
+        </div>
+        <div class="skill-pills"><span class="skill-pill">Briefing</span><span class="skill-pill">Inbox Mgmt</span><span class="skill-pill">Prioritization</span></div>
+      </div>
+      <div class="email-body-text"><span class="greeting">Good morning,</span>
+
+Here is your executive brief for Tuesday, June 24. Everything is prioritized by urgency.
+
+  🔴 ACTION REQUIRED TODAY:
+    • [Partner A] is awaiting your sign-off on the NDA revision (deadline: EOD).
+    • Board deck for Thursday needs your final section — slides 12–15 are pending your input.
+    • Call with [Client B] at 2:00 PM EST — pre-read attached.
+
+  🟡 REVIEW THIS WEEK:
+    • [Vendor C] proposal received — requires your decision by June 27.
+    • June budget variance report is ready for your review in the shared drive.
+
+  📅 TODAY'S SCHEDULE:
+    10:00 AM — Internal leadership sync (Zoom, 45 min)
+    02:00 PM — Client B check-in (Zoom, 30 min)
+    04:30 PM — 1:1 with Head of Operations
+
+  📬 INBOX SUMMARY:
+    • 34 new emails overnight — 4 flagged for your attention (see starred folder).
+    • 30 handled and archived. Zero messages missed.
+
+Have a productive Tuesday.
+<span class="signoff">Jhon Chris De Leon
+Executive Communications VA · Crestview Advisory Group</span></div>
+    </div>
+  </div>
+
+  <!-- CUSTOMER SUPPORT -->
+  <div class="email-grid" id="esupport">
+    <div class="email-card">
+      <div class="email-header">
+        <div>
+          <span class="email-type">Account Inquiry</span>
+          <div class="email-subject">Your Account Transaction — Confirmation &amp; Next Steps</div>
+          <div class="email-to">To: <strong>Customer</strong> · CapitalOne / Foundever</div>
+        </div>
+        <div class="skill-pills"><span class="skill-pill">CSAT</span><span class="skill-pill">Financial</span><span class="skill-pill">Resolution</span></div>
+      </div>
+      <div class="email-body-text"><span class="greeting">Dear [Customer Name],</span>
+
+Thank you for reaching out to us regarding your recent transaction. I have reviewed your account and I am happy to confirm that your inquiry has been fully addressed.
+
+Here is a summary of the action taken:
+
+  • Transaction Reference: [REF-XXXXXX]
+  • Date Processed: [Date]
+  • Resolution: [Brief description of action taken]
+
+Your account is now up to date. If you notice any discrepancy or have further questions, please do not hesitate to reply to this email or call our dedicated support line, available Monday through Friday, 8:00 AM to 5:00 PM EST.
+
+We value your continued trust in CapitalOne and are committed to providing you with the highest level of service.
+<span class="signoff">Warm regards,
+Jhon Chris De Leon
+Transaction Support · CapitalOne via Foundever</span></div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header">
+        <div>
+          <span class="email-type">Home Equity Support</span>
+          <div class="email-subject">Your Home Equity Loan — Borrowing Against Your Property: What You Need to Know</div>
+          <div class="email-to">To: <strong>Borrower</strong> · HomeLight Transactions / FusionCX</div>
+        </div>
+        <div class="skill-pills"><span class="skill-pill">Compliance</span><span class="skill-pill">Home Equity</span><span class="skill-pill">Clarity</span></div>
+      </div>
+      <div class="email-body-text"><span class="greeting">Dear [Borrower Name],</span>
+
+Thank you for contacting HomeLight Transactions. I understand that navigating the details of a home-equity-collateralized loan can feel overwhelming, and I am here to make the process as clear as possible.
+
+  1. Loan Structure — Your loan is secured against the equity in your property. Available credit is tied to your home's assessed value minus any outstanding mortgage balance.
+
+  2. Payment Terms — Your monthly payment of [Amount] is due on the [Due Date] of each month. Late payments beyond 15 days may incur a fee per your loan agreement.
+
+  3. Next Steps — To modify payment terms or explore refinancing, contact our borrower support team with your reference number below.
+
+Account Reference: [ACC-XXXXXXX]
+
+Please feel free to reply if you have any further questions.
+<span class="signoff">Best regards,
+Jhon Chris De Leon
+Customer Operations Specialist · FusionCX</span></div>
+    </div>
+  </div>
+
+  <!-- RETENTION -->
+  <div class="email-grid" id="eretention">
+    <div class="email-card">
+      <div class="email-header">
+        <div>
+          <span class="email-type">Win-Back</span>
+          <div class="email-subject">We Miss You — Let's Get Your Home Cleaned, Your Way</div>
+          <div class="email-to">To: <strong>Inactive Customer</strong> · HomeAGlow HQ</div>
+        </div>
+        <div class="skill-pills"><span class="skill-pill">Retention</span><span class="skill-pill">CRM</span><span class="skill-pill">Win-back</span></div>
+      </div>
+      <div class="email-body-text"><span class="greeting">Hi [Customer Name],</span>
+
+It has been a while since your last booking, and we just wanted to check in.
+
+Here is what is waiting for you when you come back:
+
+  ✨ Your preferred cleaner is still available on your usual schedule.
+  🗓 Re-booking takes less than 2 minutes through the app.
+  🎁 As a returning customer, use code WELCOMEBACK15 for 15% off your next service.
+
+We have also made improvements since your last visit — smarter scheduling, more flexible booking windows, and a refreshed rating system so you always get the best match.
+
+Your home deserves to feel great. We would love to help you get there.
+<span class="signoff">Warm regards,
+Jhon Chris De Leon
+Customer Retention Agent · HomeAGlow</span></div>
+    </div>
+
+    <div class="email-card">
+      <div class="email-header">
+        <div>
+          <span class="email-type">Complaint Resolution</span>
+          <div class="email-subject">We Hear You — And We Are Making It Right</div>
+          <div class="email-to">To: <strong>Dissatisfied Customer</strong> · HomeAGlow HQ</div>
+        </div>
+        <div class="skill-pills"><span class="skill-pill">Empathy</span><span class="skill-pill">De-escalation</span></div>
+      </div>
+      <div class="email-body-text"><span class="greeting">Dear [Customer Name],</span>
+
+Thank you for bringing this to our attention. I am sorry to hear your recent experience did not meet the standard you expect — and the standard we hold ourselves to.
+
+Here is what we are doing about it:
+
+  ✔ A full re-service has been scheduled at no cost to you.
+  ✔ Your account has been credited as a gesture of good faith.
+  ✔ The assigned cleaner has been flagged for a quality review.
+
+Your satisfaction is not just a metric to us — it is the reason our team shows up every day. I personally want to ensure your next experience reflects the best of what HomeAGlow can offer.
+<span class="signoff">Sincerely,
+Jhon Chris De Leon
+Customer Retention Agent · HomeAGlow</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CRM TRACKER PREVIEWS -->
+<div class="section-wrap" id="trackers">
+  <p class="sec-label">CRM Samples</p>
+  <h2 class="sec-title">Tracker &amp; CRM Previews</h2>
+  <p class="sec-sub">Live previews of the Excel CRM workbook — showing how I track pipelines, attendance, tasks, KPIs, and CSAT across all roles.</p>
+
+  <div class="tracker-tabs" id="trackerNav">
+    <button class="ttab active" data-panel="ppipe">Pipeline</button>
+    <button class="ttab" data-panel="patt">Attendance</button>
+    <button class="ttab" data-panel="ptask">Task Log</button>
+    <button class="ttab" data-panel="pkpi">KPI Dashboard</button>
+    <button class="ttab" data-panel="pcsat">CSAT Log</button>
+    <button class="ttab" data-panel="pkb">Knowledge Base</button>
+  </div>
+
+  <!-- PIPELINE -->
+  <div class="tracker-panel active" id="ppipe">
+    <div class="tracker-desc">Client pipeline across freelance and contracted roles — stages, deal values, probabilities, and weighted forecasting with a live summary block auto-calculating total and weighted pipeline value in PHP.</div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Lead / Client</th><th>Company</th><th>Service Type</th><th>Stage</th><th>Value (PHP)</th><th>Prob. %</th><th>Est. Close</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>Maria Santos</td><td>NovaBridge</td><td>CRM Data Coordination</td><td><span class="badge-stage stage-nego">Negotiation</span></td><td class="center">₱45,000</td><td class="center">75%</td><td class="center">07/15/2026</td><td class="center">🔴 High</td></tr>
+          <tr><td>James Reyes</td><td>Synthetiq Labs</td><td>AI Workflow Dev</td><td><span class="badge-stage stage-active">Active Client</span></td><td class="center">₱55,000</td><td class="center">100%</td><td class="center">Ongoing</td><td class="center">🔴 High</td></tr>
+          <tr><td>Crestview Advisory</td><td>Crestview Group</td><td>Executive VA</td><td><span class="badge-stage stage-won">Won ✓</span></td><td class="center">₱38,000</td><td class="center">100%</td><td class="center">10/2024</td><td class="center">✅ Closed</td></tr>
+          <tr><td>Anna Cruz</td><td>Client C</td><td>CRM Setup &amp; VA</td><td><span class="badge-stage stage-prop">Proposal Sent</span></td><td class="center">₱28,000</td><td class="center">50%</td><td class="center">07/01/2026</td><td class="center">🟡 Med</td></tr>
+          <tr><td>TechStart PH</td><td>Client D</td><td>AI Automation</td><td><span class="badge-stage stage-disco">Discovery Call</span></td><td class="center">₱60,000</td><td class="center">30%</td><td class="center">07/20/2026</td><td class="center">🟡 Med</td></tr>
+          <tr><td>GrowPH Ltd</td><td>Client E</td><td>Ops Coordination</td><td><span class="badge-stage stage-cold">Qualified Lead</span></td><td class="center">₱22,000</td><td class="center">40%</td><td class="center">07/10/2026</td><td class="center">🟢 Low</td></tr>
+          <tr><td>QuickBooks VA</td><td>Client F</td><td>Data &amp; Reporting</td><td><span class="badge-stage stage-lost">Lost</span></td><td class="center">₱25,000</td><td class="center">0%</td><td class="center">—</td><td class="center">❌ Lost</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ATTENDANCE -->
+  <div class="tracker-panel" id="patt">
+    <div class="tracker-desc">Daily attendance log for June 2026 across all active roles — scheduled vs. actual times, auto-calculated hours worked, overtime, and late minutes, with a monthly summary block.</div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Date</th><th>Day</th><th>Sched. In</th><th>Actual In</th><th>Sched. Out</th><th>Actual Out</th><th>Hrs Worked</th><th>OT</th><th>Late (min)</th><th>Status</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td>06/02</td><td>Mon</td><td class="center">08:00</td><td class="center">08:02</td><td class="center">05:00 PM</td><td class="center">05:05 PM</td><td class="center">9</td><td class="center">0</td><td class="center">0</td><td class="att-present">✅ Present</td><td>FusionCX</td></tr>
+          <tr><td>06/03</td><td>Tue</td><td class="center">08:00</td><td class="center">08:00</td><td class="center">05:00 PM</td><td class="center">05:10 PM</td><td class="center">9.17</td><td class="center">0.17</td><td class="center">0</td><td class="att-present">✅ Present</td><td>FusionCX</td></tr>
+          <tr><td>06/04</td><td>Wed</td><td class="center">08:00</td><td class="center">08:15</td><td class="center">05:00 PM</td><td class="center">05:00 PM</td><td class="center">8.75</td><td class="center">0</td><td class="center">15</td><td class="att-late">⚠️ Late</td><td>FusionCX</td></tr>
+          <tr><td>06/05</td><td>Thu</td><td class="center">08:00</td><td class="center">08:00</td><td class="center">05:00 PM</td><td class="center">05:00 PM</td><td class="center">9</td><td class="center">0</td><td class="center">0</td><td class="att-present">✅ Present</td><td>Foundever</td></tr>
+          <tr><td>06/06</td><td>Fri</td><td class="center">08:00</td><td class="center">07:55</td><td class="center">05:00 PM</td><td class="center">05:30 PM</td><td class="center">9.5</td><td class="center">0.5</td><td class="center">0</td><td class="att-present">✅ Present</td><td>Foundever</td></tr>
+          <tr><td>06/10</td><td>Tue</td><td class="center">—</td><td class="center">—</td><td class="center">—</td><td class="center">—</td><td class="center">0</td><td class="center">0</td><td class="center">0</td><td class="att-leave">🏖️ Leave</td><td>—</td></tr>
+          <tr><td>06/11</td><td>Wed</td><td class="center">08:00</td><td class="center">08:00</td><td class="center">05:00 PM</td><td class="center">06:00 PM</td><td class="center">10</td><td class="center">1</td><td class="center">0</td><td class="att-present">✅ Present</td><td>FusionCX</td></tr>
+          <tr><td>06/16</td><td>Mon</td><td class="center">08:00</td><td class="center">08:05</td><td class="center">05:00 PM</td><td class="center">05:00 PM</td><td class="center">8.9</td><td class="center">0</td><td class="center">5</td><td class="att-late">⚠️ Late</td><td>FusionCX</td></tr>
+          <tr><td>06/24</td><td>Tue</td><td class="center">08:00</td><td class="center">08:00</td><td class="center">05:00 PM</td><td class="center">06:00 PM</td><td class="center">10</td><td class="center">1</td><td class="center">0</td><td class="att-present">✅ Present</td><td>FusionCX</td></tr>
+          <tr><td>06/25</td><td>Wed</td><td class="center">08:00</td><td class="center">08:00</td><td class="center">05:00 PM</td><td class="center">05:00 PM</td><td class="center">9</td><td class="center">0</td><td class="center">0</td><td class="att-present">✅ Present</td><td>Freelance VA</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TASK LOG -->
+  <div class="tracker-panel" id="ptask">
+    <div class="tracker-desc">Daily task and inbox management log covering priority, category, time spent, and status — across CRM, AI workflow, executive VA, and customer support work.</div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Date</th><th>Task / Email Subject</th><th>Client / Role</th><th>Category</th><th>Priority</th><th>Time (min)</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>06/23</td><td>Deploy AI email triage workflow</td><td>Synthetiq Labs</td><td>AI Automation</td><td class="center">🔴 Urgent</td><td class="center">120</td><td class="status-done">✅ Done</td></tr>
+          <tr><td>06/23</td><td>CRM June leads batch update</td><td>NovaBridge</td><td>CRM Management</td><td class="center">🟡 Normal</td><td class="center">45</td><td class="status-done">✅ Done</td></tr>
+          <tr><td>06/23</td><td>Draft Q3 briefing for board</td><td>Crestview Advisory</td><td>Executive Comms</td><td class="center">🔴 Urgent</td><td class="center">45</td><td class="status-done">✅ Done</td></tr>
+          <tr><td>06/24</td><td>Reply to 23 stakeholder emails</td><td>Crestview Advisory</td><td>Inbox Mgmt</td><td class="center">🔴 Urgent</td><td class="center">90</td><td class="status-done">✅ Done</td></tr>
+          <tr><td>06/24</td><td>Weekly KPI summary report</td><td>Foundever</td><td>Reporting</td><td class="center">🟡 Normal</td><td class="center">40</td><td class="status-done">✅ Done</td></tr>
+          <tr><td>06/24</td><td>Multi-timezone scheduling sync</td><td>Meridian Global</td><td>Scheduling</td><td class="center">🟡 Normal</td><td class="center">50</td><td class="status-done">✅ Done</td></tr>
+          <tr><td>06/25</td><td>Home equity borrower follow-ups</td><td>FusionCX</td><td>Customer Support</td><td class="center">🔴 Urgent</td><td class="center">75</td><td class="status-done">✅ Done</td></tr>
+          <tr><td>06/25</td><td>Knowledge base AI prompt audit</td><td>Synthetiq Labs</td><td>AI Maintenance</td><td class="center">🟡 Normal</td><td class="center">60</td><td class="status-prog">🔄 In Progress</td></tr>
+          <tr><td>06/25</td><td>Draft proposal for TechStart PH</td><td>New Lead</td><td>Business Dev</td><td class="center">🟢 Low</td><td class="center">30</td><td class="status-prog">🔄 In Progress</td></tr>
+          <tr><td>06/26</td><td>HomeAGlow offboarding email reply</td><td>HomeAGlow</td><td>Offboarding</td><td class="center">🟡 Normal</td><td class="center">20</td><td class="status-plan">📋 Planned</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- KPI DASHBOARD -->
+  <div class="tracker-panel" id="pkpi">
+    <div class="tracker-desc">Three-month KPI tracker (April–June 2026) across all active roles — targets vs. actuals with trend indicators. Covers CRM, AI workflow delivery, executive VA, and customer support performance.</div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>KPI Metric</th><th>Apr Target</th><th>Apr Actual</th><th>May Target</th><th>May Actual</th><th>Jun Target</th><th>Jun Actual</th><th>Trend</th></tr></thead>
+        <tbody>
+          <tr><td colspan="8" style="background:var(--navy);color:#7ECEC9;font-size:11px;font-weight:700;letter-spacing:0.08em;padding:8px 14px">CRM DATA COORDINATION — NovaBridge / All Clients</td></tr>
+          <tr><td>Data Retrieval Speed Gain</td><td class="center">40%</td><td class="center">40%</td><td class="center">40%</td><td class="center">41%</td><td class="center">40%</td><td class="center" style="color:var(--green);font-weight:700">42%</td><td class="center">↑ Improving</td></tr>
+          <tr><td>Duplicate Entry Reduction</td><td class="center">80%</td><td class="center">84%</td><td class="center">80%</td><td class="center">87%</td><td class="center">80%</td><td class="center" style="color:var(--green);font-weight:700">91%</td><td class="center">↑ Improving</td></tr>
+          <tr><td>Report On-Time Delivery</td><td class="center">100%</td><td class="center">100%</td><td class="center">100%</td><td class="center">100%</td><td class="center">100%</td><td class="center" style="color:var(--green);font-weight:700">100%</td><td class="center">✅ Maintained</td></tr>
+          <tr><td colspan="8" style="background:var(--navy);color:#7ECEC9;font-size:11px;font-weight:700;letter-spacing:0.08em;padding:8px 14px">AI WORKFLOW DEVELOPMENT — Synthetiq Labs</td></tr>
+          <tr><td>Drafting Time Saved</td><td class="center">30%</td><td class="center">33%</td><td class="center">30%</td><td class="center">34%</td><td class="center">30%</td><td class="center" style="color:var(--green);font-weight:700">35%</td><td class="center">↑ Improving</td></tr>
+          <tr><td>Workflow Delivery (On-time)</td><td class="center">100%</td><td class="center">100%</td><td class="center">100%</td><td class="center">100%</td><td class="center">100%</td><td class="center" style="color:var(--green);font-weight:700">100%</td><td class="center">✅ Maintained</td></tr>
+          <tr><td>Client Adoption Rate</td><td class="center">90%</td><td class="center">92%</td><td class="center">90%</td><td class="center">94%</td><td class="center">90%</td><td class="center" style="color:var(--green);font-weight:700">96%</td><td class="center">↑ Improving</td></tr>
+          <tr><td colspan="8" style="background:var(--navy);color:#7ECEC9;font-size:11px;font-weight:700;letter-spacing:0.08em;padding:8px 14px">FOUNDEVER / FUSIONX — Customer Support</td></tr>
+          <tr><td>Resolution Rate</td><td class="center">95%</td><td class="center">98.2%</td><td class="center">95%</td><td class="center">97.8%</td><td class="center">95%</td><td class="center" style="color:var(--green);font-weight:700">98.4%</td><td class="center">↑ Improving</td></tr>
+          <tr><td>CSAT Score</td><td class="center">4.5</td><td class="center">4.7</td><td class="center">4.5</td><td class="center">4.7</td><td class="center">4.5</td><td class="center" style="color:var(--green);font-weight:700">4.8</td><td class="center">↑ Improving</td></tr>
+          <tr><td>Compliance Adherence</td><td class="center">100%</td><td class="center">100%</td><td class="center">100%</td><td class="center">100%</td><td class="center">100%</td><td class="center" style="color:var(--green);font-weight:700">100%</td><td class="center">✅ Maintained</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CSAT LOG -->
+  <div class="tracker-panel" id="pcsat">
+    <div class="tracker-desc">Anonymized CSAT log across customer support roles — scores, paraphrased feedback, and resolution outcomes. Average score: 4.7 / 5.0 with 90% rated 4-star or above.</div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Date</th><th>Company / Role</th><th>Category</th><th>Score</th><th>Customer Feedback (Paraphrased)</th><th>Resolution</th></tr></thead>
+        <tbody>
+          <tr><td>06/03</td><td>Foundever / CapitalOne</td><td>Billing</td><td class="center score-5">★ 5</td><td>Praised fast resolution and professional handling of a sensitive billing dispute</td><td>Full refund processed same day</td></tr>
+          <tr><td>06/05</td><td>Foundever / CapitalOne</td><td>Account Access</td><td class="center score-5">★ 5</td><td>Patient and thorough during identity verification — felt completely secure</td><td>Account restored in under 10 minutes</td></tr>
+          <tr><td>06/09</td><td>FusionCX / HomeLight</td><td>Loan Inquiry</td><td class="center score-5">★ 5</td><td>Finally understood home equity loan structure after years of confusion — one call fixed it</td><td>First call resolution</td></tr>
+          <tr><td>06/11</td><td>FusionCX / HomeLight</td><td>Account Update</td><td class="center score-4">★ 4</td><td>Issue resolved but slight system delay noted — minor inconvenience</td><td>Balance corrected in 24 hours</td></tr>
+          <tr><td>06/12</td><td>HomeAGlow</td><td>Booking</td><td class="center score-low">★ 2</td><td>Frustrated with no-show but noted agent response was empathetic and very fast to re-schedule</td><td>Emergency rebooking + 15% credit</td></tr>
+          <tr><td>06/16</td><td>HomeAGlow</td><td>Scheduling</td><td class="center score-4">★ 4</td><td>Conflict was inconvenient but agent found a same-day solution quickly</td><td>Rebooking confirmed within the hour</td></tr>
+          <tr><td>06/18</td><td>Foundever / CapitalOne</td><td>Fraud</td><td class="center score-5">★ 5</td><td>Felt protected and informed throughout the fraud flag process — very reassuring</td><td>Account secured, new card issued</td></tr>
+          <tr><td>06/23</td><td>Foundever / CapitalOne</td><td>Billing</td><td class="center score-5">★ 5</td><td>Fast and accurate — impressed by agent's attention to detail on statement error</td><td>Statement corrected and emailed</td></tr>
+          <tr><td>06/25</td><td>HomeAGlow</td><td>Retention</td><td class="center score-5">★ 5</td><td>Almost cancelled but agent's empathy and offer changed my mind entirely</td><td>Retained with loyalty discount</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- KNOWLEDGE BASE -->
+  <div class="tracker-panel" id="pkb">
+    <div class="tracker-desc">Index of SOPs, templates, and guides created or maintained across all roles — proof of documentation discipline spanning CRM, AI workflow, executive VA, and customer support.</div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>#</th><th>Document / Resource Title</th><th>Category</th><th>Role / Client</th><th>Created</th><th>Updated</th></tr></thead>
+        <tbody>
+          <tr><td class="center" style="color:var(--teal);font-weight:700">1</td><td>CRM Data Entry Standards Guide</td><td>CRM Management</td><td>NovaBridge / All</td><td class="center">04/2021</td><td class="center">06/2026</td></tr>
+          <tr><td class="center" style="color:var(--teal);font-weight:700">2</td><td>Zoho CRM Restructure Documentation</td><td>CRM Management</td><td>NovaBridge</td><td class="center">06/2023</td><td class="center">06/2026</td></tr>
+          <tr><td class="center" style="color:var(--teal);font-weight:700">3</td><td>AI Email Triage Workflow Guide (Zapier + GPT)</td><td>AI Automation</td><td>Synthetiq Labs</td><td class="center">04/2023</td><td class="center">06/2026</td></tr>
+          <tr><td class="center" style="color:var(--teal);font-weight:700">4</td><td>Make (Integromat) Automation SOP</td><td>AI Automation</td><td>Synthetiq Labs</td><td class="center">06/2023</td><td class="center">05/2026</td></tr>
+          <tr><td class="center" style="color:var(--teal);font-weight:700">5</td><td>AI Knowledge Base Maintenance Guide</td><td>Knowledge Base</td><td>Synthetiq Labs</td><td class="center">09/2023</td><td class="center">06/2026</td></tr>
+          <tr><td class="center" style="color:var(--teal);font-weight:700">6</td><td>Executive Email Templates Library</td><td>Executive Comms</td><td>Crestview Advisory</td><td class="center">04/2024</td><td class="center">06/2026</td></tr>
+          <tr><td class="center" style="color:var(--teal);font-weight:700">7</td><td>Daily Executive Brief Template</td><td>Executive Comms</td><td>Crestview Advisory</td><td class="center">04/2024</td><td class="center">10/2024</td></tr>
+          <tr><td class="center" style="color:var(--teal);font-weight:700">8</td><td>Multi-Timezone Scheduling Protocol</td><td>Scheduling</td><td>Meridian Global</td><td class="center">10/2024</td><td class="center">08/2025</td></tr>
+          <tr><td class="center" style="color:var(--teal);font-weight:700">9</td><td>Customer Identity Verification SOP</td><td>Compliance</td><td>Foundever / CapitalOne</td><td class="center">08/2025</td><td class="center">06/2026</td></tr>
+          <tr><td class="center" style="color:var(--teal);font-weight:700">10</td><td>Transaction Dispute Handling Playbook</td><td>Escalation</td><td>Foundever / CapitalOne</td><td class="center">08/2025</td><td class="center">05/2026</td></tr>
+          <tr><td class="center" style="color:var(--teal);font-weight:700">11</td><td>Home Equity Loan FAQ — Borrower Edition</td><td>Customer Support</td><td>FusionCX / HomeLight</td><td class="center">03/2026</td><td class="center">06/2026</td></tr>
+          <tr><td class="center" style="color:var(--teal);font-weight:700">12</td><td>Customer Retention Script — Win-back</td><td>Retention</td><td>HomeAGlow</td><td class="center">04/2026</td><td class="center">04/2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<div style="background:var(--lteal2);padding:72px 0;" id="testimonials">
+  <div style="max-width:1000px;margin:0 auto;padding:0 28px;">
+    <p class="sec-label">What People Say</p>
+    <h2 class="sec-title">Testimonials</h2>
+    <p class="sec-sub" style="margin-bottom:40px">From CSAT submissions, manager feedback, and client interactions across all roles and companies.</p>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-quote">"The CRM restructure was done ahead of schedule and improved how quickly we find client files by 40%. The documentation made handover completely seamless — I didn't have to follow up once."</p>
+        <div class="testi-source">
+          <div class="testi-avatar">NB</div>
+          <div><div class="testi-name">Operations Lead</div><div class="testi-role">CRM Project Oversight</div><span class="testi-company">NovaBridge Consulting</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-quote">"The AI email triage pipeline saved our team over 2 hours a day from the first week. What impressed me most was how thoroughly he documented everything — we could maintain it ourselves from day one."</p>
+        <div class="testi-source">
+          <div class="testi-avatar">SL</div>
+          <div><div class="testi-name">Client Lead</div><div class="testi-role">AI Automation Project</div><span class="testi-company">Synthetiq Labs</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-quote">"Having Jhon Chris manage my inbox and calendar was a complete relief. Zero scheduling conflicts across three time zones — every stakeholder email handled before I even knew it needed a reply."</p>
+        <div class="testi-source">
+          <div class="testi-avatar">CA</div>
+          <div><div class="testi-name">C-Suite Executive</div><div class="testi-role">Executive VA Engagement</div><span class="testi-company">Crestview Advisory Group</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-quote">"Coordinated 14 cross-timezone meetings in a single week with zero conflicts. The weekly dashboards were always ready before I asked. He anticipates what leadership needs — not just what they ask for."</p>
+        <div class="testi-source">
+          <div class="testi-avatar">MG</div>
+          <div><div class="testi-name">Director of Operations</div><div class="testi-role">Ops &amp; Scheduling</div><span class="testi-company">Meridian Global Partners</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-quote">"Detected and escalated a potential fraud case before it escalated on its own. The speed, accuracy, and calm under pressure were genuinely impressive — exactly what you want handling sensitive accounts."</p>
+        <div class="testi-source">
+          <div class="testi-avatar">MS</div>
+          <div><div class="testi-name">Mark Sullivan</div><div class="testi-role">Team Lead, Transaction Support</div><span class="testi-company">Foundever / CapitalOne</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-quote">"A rare combination of warmth and precision. Handled our most complex borrower cases with accuracy and regulatory awareness that most senior agents take years to develop."</p>
+        <div class="testi-source">
+          <div class="testi-avatar">RT</div>
+          <div><div class="testi-name">Rachel Torres</div><div class="testi-role">Operations Manager</div><span class="testi-company">FusionCX Mandaluyong</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-quote">"I have been asking about my home equity loan for months and no one made it clear until Jhon Chris explained it. Finally understood my options — resolved in a single call."</p>
+        <div class="testi-source">
+          <div class="testi-avatar">BW</div>
+          <div><div class="testi-name">Customer #B01</div><div class="testi-role">Home Equity Borrower</div><span class="testi-company">FusionCX / HomeLight</span></div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-quote">"I almost cancelled — honestly I was done. But Jhon Chris listened, didn't rush me, and genuinely made me feel valued. I stayed. That says everything."</p>
+        <div class="testi-source">
+          <div class="testi-avatar">HC</div>
+          <div><div class="testi-name">Customer #C03</div><div class="testi-role">Retention — Cancel Request</div><span class="testi-company">HomeAGlow</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<div class="section-wrap" id="skills">
+  <p class="sec-label">Capabilities</p>
+  <h2 class="sec-title">Skills</h2>
+  <p class="sec-sub">Core competencies built across 3+ years of CRM coordination, AI workflow development, executive VA, and frontline customer support.</p>
+
+  <div class="skills-layout">
+    <div class="skill-group">
+      <h4>Customer Support</h4>
+      <div class="skill-item"><span class="skill-name">CSAT Optimization</span><div class="skill-bar"><div class="skill-fill" style="width:96%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">First-Call Resolution</span><div class="skill-bar"><div class="skill-fill" style="width:94%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Escalation Handling</span><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">De-escalation</span><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Customer Retention</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <h4>CRM &amp; Operations</h4>
+      <div class="skill-item"><span class="skill-name">Zoho CRM</span><div class="skill-bar"><div class="skill-fill" style="width:93%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">HubSpot</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Process Improvement</span><div class="skill-bar"><div class="skill-fill" style="width:91%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Data Integrity</span><div class="skill-bar"><div class="skill-fill" style="width:96%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Knowledge Base Mgmt</span><div class="skill-bar"><div class="skill-fill" style="width:89%"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <h4>AI &amp; Automation</h4>
+      <div class="skill-item"><span class="skill-name">Zapier</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Make (Integromat)</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">GPT-based Assistants</span><div class="skill-bar"><div class="skill-fill" style="width:87%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Workflow Design</span><div class="skill-bar"><div class="skill-fill" style="width:91%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">AI Tool Documentation</span><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <h4>Communication &amp; Tools</h4>
+      <div class="skill-item"><span class="skill-name">Written Communication</span><div class="skill-bar"><div class="skill-fill" style="width:97%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Inbox Management</span><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Slack &amp; Notion</span><div class="skill-bar"><div class="skill-fill" style="width:93%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Zendesk</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><span class="skill-name">Google Workspace</span><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- DOWNLOADS -->
+<div class="section-wrap" id="downloads">
+  <p class="sec-label">Resources</p>
+  <h2 class="sec-title">Downloads</h2>
+  <p class="sec-sub">All portfolio materials available for review — email samples, CRM tracker workbooks, and the updated resume.</p>
+
+  <div class="dl-grid">
+    <div class="dl-card">
+      <div class="dl-icon">📊</div>
+      <div class="dl-info">
+        <div class="dl-title">CRM Portfolio Workbook</div>
+        <div class="dl-desc">6-sheet Excel workbook: Pipeline Tracker, Attendance Log, Task Manager, KPI Dashboard, CSAT Log, Knowledge Base Index.</div>
+        <a class="dl-btn" href="JhonChrisDeLeon_CRM_Portfolio.xlsx">⬇ Download (.xlsx)</a>
+      </div>
+    </div>
+    <div class="dl-card">
+      <div class="dl-icon">📧</div>
+      <div class="dl-info">
+        <div class="dl-title">Email Portfolio (Standalone)</div>
+        <div class="dl-desc">Tabbed HTML page with 10 professional email samples across 5 categories — shareable and offline-ready.</div>
+        <a class="dl-btn" href="JhonChrisDeLeon_EmailPortfolio.html">⬇ Download (.html)</a>
+      </div>
+    </div>
+    <div class="dl-card">
+      <div class="dl-icon">📄</div>
+      <div class="dl-info">
+        <div class="dl-title">Resume — Jhon Chris De Leon</div>
+        <div class="dl-desc">Updated resume covering all 7 roles from 2021 to present including AI workflow and CRM coordination experience.</div>
+        <a class="dl-btn" href="Jhon_Chris_De_Leon_Resume-compressed.pdf">⬇ Download (.pdf)</a>
+      </div>
+    </div>
+    <div class="dl-card">
+      <div class="dl-icon">🗂️</div>
+      <div class="dl-info">
+        <div class="dl-title">Time Tracker Workbook</div>
+        <div class="dl-desc">Daily time log, client CRM sheet, and email tracker — 3 sheets covering time management across all active clients.</div>
+        <a class="dl-btn" href="JhonChrisDeLeon_CRM_Toolkit.xlsx">⬇ Download (.xlsx)</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Jhon Chris De Leon</strong><br>
+  Customer Support &amp; Virtual Assistance Professional · Manila 1016, Philippines
+  <div class="footer-links">
+    <a href="#top">Back to top</a>
+    <a href="#emails">Email Samples</a>
+    <a href="#trackers">CRM Trackers</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#downloads">Downloads</a>
+  </div>
+</footer>
+
+<script>
+document.getElementById('emailNav').addEventListener('click', function(e) {
+  if (!e.target.matches('.etab')) return;
+  document.querySelectorAll('.etab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.email-grid').forEach(g => g.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById(e.target.dataset.tab).classList.add('active');
+});
+
+document.getElementById('trackerNav').addEventListener('click', function(e) {
+  if (!e.target.matches('.ttab')) return;
+  document.querySelectorAll('.ttab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tracker-panel').forEach(p => p.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById(e.target.dataset.panel).classList.add('active');
+});
+
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  document.querySelectorAll('[id]').forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(l => {
+    l.classList.remove('active');
+    if (l.getAttribute('href') === '#' + current) l.classList.add('active');
+  });
+}, {passive:true});
+</script>
+</body>
+</html>
